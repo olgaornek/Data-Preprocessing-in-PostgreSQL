@@ -47,6 +47,3 @@ To ensure full traceability and data integrity, every preprocessing stage is tra
 ## Data Quality & Governance
 * **Audit & Validation Tables:** Preprocessing transformations are accompanied by explicit **Log** and **Validation** tables to verify row counts, track transformation execution, and confirm referential integrity before loading into the Gold layer.
 
-│   ├── 02_filtering_and_feature_engineering.sql
-│   └── 03_logging_and_validation.sql
-└── README.md
