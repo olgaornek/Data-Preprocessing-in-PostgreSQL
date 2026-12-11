@@ -3,7 +3,7 @@
 ## Overview
 This repository presents the data preprocessing phase of the *TTC Route and Price Optimization** capstone project. Implemented in PostgreSQL within the Silver layer of a Medallion Architecture, this pipeline cleans, validates, filters, and structures Toronto Transit Commission (TTC) GTFS transit data—processing 4,450,149 initial rows across 4 dimension tables and 1 fact table into an analysis-ready Star Schema.
 
-To ensure full traceability and data integrity, every preprocessing stage is tracked using dedicated *Log and Validation tables**.
+To ensure full traceability and data integrity, every preprocessing stage is tracked using dedicated Log and Validation tables.
 
 ---
 
