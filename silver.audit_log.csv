@@ -1,0 +1,92 @@
+log_id,dataset,process_name,row_count_before,row_count_after,validation_result,timestamp,notes
+1,silver.route_clean,Initial Row Count,221,221,Pass,2025-10-26 00:00:00,Initial row count before cleaning began.
+2,silver.route_clean,Column Rename,221,221,Pass,2025-10-26 00:00:00,Renamed route_short_name to route_name.
+3,silver.route_clean,Column Drop,221,221,Pass,2025-10-26 00:00:00,"Dropped agency_id, route_desc, route_url, route_color, route_text_color."
+4,silver.route_clean,Data Standardization (TRIM/UPPER),221,221,Pass,2025-10-26 00:00:00,Applied UPPER(TRIM()) to route_long_name.
+5,silver.route_clean,Negative Value Check (route_length),221,221,Pass,2025-10-26 00:00:00,Validation passed: No negative values found in route_length.
+6,silver.route_clean,Standardize bus_type,221,221,Pass,2025-10-26 00:00:00,"Normalized bus_type column values (e.g., %BUS% to bus)."
+7,silver.route_clean,Route ID Format Check,221,221,Pass,2025-10-26 00:00:00,Added check_route_id_format constraint (5 digits).
+8,silver.route_clean,Route ID Duplicates Check,221,221,Pass,2025-10-26 00:00:00,Validation passed: No duplicates found in route_id.
+9,silver.route_clean,"Filter Non-Bus (route_type 0, 1)",221,201,Pass,2025-10-26 00:00:00,Removed 20 rows where route_type = 0 (Streetcar) or 1 (Subway).
+10,silver.route_clean,Filter Specialized Buses,201,194,Pass,2025-10-26 00:00:00,"Removed 7 specialized buses (203, 400-406) that are not regular service."
+11,silver.route_clean,Null Value Check,194,194,Pass,2025-10-26 00:00:00,"No null values found in final, filtered columns."
+12,silver.route_clean,Schema Change: Add bus_capacity Column,194,194,Pass,2025-10-26 00:00:00,Column bus_capacity added. Added new INTEGER column bus_capacity to silver.route_clean.
+13,silver.route_clean,Feature Engineering: Populate bus_capacity,194,194,Pass,2025-10-26 00:00:00,"Column bus_capacity populated. Populated bus_capacity based on bus_type: bus=51, abus=77. Row count unchanged."
+14,silver.route_clean,Post-Population Data Check ,194,194,Pass,2025-10-26 00:00:00,Data visually inspected. Verified the first 5 rows to confirm bus_capacity was populated correctly based on bus_type.
+15,silver.route_clean,Row Count Confirmation,194,194,Pass,2025-10-26 00:00:00,"Row count confirmed. Confirmed the final row count is 194, ensuring no data loss during the column creation and update process."
+16,silver.route_clean,Column Drop,194,194,Pass,2025-10-26 00:00:00,Dropped column route_length.
+17,silver.route_clean,Row Count Confirmation,194,194,Pass,2025-10-26 00:00:00,"Row count confirmed. Confirmed the final row count is 194, ensuring no data loss during the column creation and update process."
+18,silver.trip_clean,Initial Row Count,130373,130373,Pass,2025-10-26 00:00:00,Initial row count before cleaning began.
+19,silver.trip_clean,Column Drop (Initial Set),130373,130373,Pass,2025-10-26 00:00:00,"Dropped trip_short_name, direction_id, block_id, shape_id, wheelchair_accessible, and bikes_allowed."
+20,silver.trip_clean,Data Standardization (TRIM/UPPER),130373,130373,Pass,2025-10-26 00:00:00,Applied UPPER(TRIM()) to the trip_headsign column.
+21,silver.trip_clean,Null Value Check,130373,130373,Pass,2025-10-26 00:00:00,"Validation passed: No missing values found in route_id, trip_id, or trip_headsign."
+22,silver.trip_clean,Route ID Format Check,130373,130373,Pass,2025-10-26 00:00:00,Added check_route_id_format constraint (5 digits). Validation passed: No errors.
+23,silver.trip_clean,Trip ID Format Check,130373,130373,Pass,2025-10-26 00:00:00,Added check_trip_id_format constraint (8 digits). Validation passed: No errors.
+24,silver.trip_clean,Route ID Duplicates Check,130373,130373,WARNING,2025-10-26 00:00:00,Duplicates found in route_id. This is expected as route_id is not the primary key of this table.
+25,silver.trip_clean,Trip ID Duplicates Check,130373,130373,Pass,2025-10-26 00:00:00,Validation passed: No duplicates found in trip_id. Trip_id is suitable as the primary key.
+26,silver.trip_clean,Data Filtering: Retain Bus Routes Only,130373,110801,Pass,2025-10-26 00:00:00,Rows deleted based on non-matching route_id. Removed non-bus trip records by keeping only rows whose route_id exists in the filtered silver.route_clean table.
+27,silver.trip_clean,Validation: Bus Route Type Check,110801,110801,Pass,2025-10-26 00:00:00,Validation confirmed that every remaining trip record is associated with a bus route in silver.route_clean.
+28,silver.trip_clean,Data Filtering: Retain Weekday Trips Only,110801,32604,Pass,2025-10-26 00:00:00,Rows deleted where service_id was not equal to 1 (retaining only weekday trips).
+87,silver.transit_final_clean,Column Drop,1051045,1051045,Pass,2025-10-26 00:00:00,Dropeed route_name column as it is redundant
+29,silver.trip_clean,Column Drop (Final Set),32604,32604,Pass,2025-10-26 00:00:00,Dropped the service_id column after filtering for weekday trips.
+30,silver.trip_clean,Negative Value Check (IDs),32604,32604,Pass,2025-10-26 00:00:00,Checked route_id and trip_id for negative values. No issues found.
+31,silver.trip_clean,Final Row Count Check,32604,32604,Pass,2025-10-26 00:00:00,Verified the final row count after all cleaning and filtering operations.
+32,silver.stop_clean,Initial Table Audit and Row Count,4310022,4310022,Pass,2025-10-26 00:00:00,Initial row count confirmed.
+33,silver.stop_clean,Structural Changes: Column Drops (Initial Set),4310022,4310022,Pass,2025-10-26 00:00:00,"Schema altered. Columns dropped: pickup_type, drop_off_type, shape_dist_traveled, and stop_headsign."
+34,silver.stop_clean,Datatype Validation & TIME Conversion Failure,4310022,4310022,Fail,2025-10-26 00:00:00,"Attempted to change time columns to TIME datatype, but failed as many values are greater than 24:00:00."
+35,silver.stop_clean,Data Quality: Out-of-Range Time Count,4310022,4310022,Pass,2025-10-26 00:00:00,"Confirmed a significant number of records have a time value of 24 hours or greater, necessitating time conversion to seconds."
+36,silver.stop_clean,NULL Value Check,4310022,4310022,Pass,2025-10-26 00:00:00,Verified that key columns have no NULL values.
+37,silver.stop_clean,Key Analysis: stop_id Duplicates,4310022,4310022,Fail,2025-10-26 00:00:00,Confirmed stop_id is NOT unique and cannot be a primary key alone.
+38,silver.stop_clean,Key Analysis: trip_id + stop_id Duplicates,4310022,4310022,Fail,2025-10-26 00:00:00,Confirmed the composite key (trip_id + stop_id) is NOT unique.
+39,silver.stop_clean,Key Analysis: trip_id + stop_sequence Duplicates,4310022,4310022,Pass,2025-10-26 00:00:00,"Confirmed the composite key (trip_id + stop_sequence) IS unique, making it a viable natural key."
+40,silver.stop_clean,Data Filtering: Retain Bus Trips Only,4310022,1056103,Pass,2025-10-26 00:00:00,Removed stop records whose trip_id did not exist in the filtered silver.trip_clean table.
+41,silver.stop_clean,Validation: Bus Trip ID Check (EXCEPT),1056103,1056103,Pass,2025-10-26 00:00:00,Validation via EXCEPT query confirmed no non-bus trip_id values remain post-filtering.
+42,silver.stop_clean,Schema Change: Add IDENTITY Column trip_stop_sequence_id,1056103,1056103,Pass,2025-10-26 00:00:00,Added new IDENTITY column to serve as the surrogate primary key.
+43,silver.stop_clean,Structural Changes: Drop departure_time,1056103,1056103,Pass,2025-10-26 00:00:00,Removed departure_time as the difference from arrival_time was negligible.
+44,silver.stop_clean,Structural Changes: Rename arrival_time,1056103,1056103,Pass,2025-10-26 00:00:00,Renamed arrival_time to stopping_time to reflect its use as the single time point.
+45,silver.stop_clean,Feature Engineering: Add stopping_time_sec Column,1056103,1056103,Pass,2025-10-26 00:00:00,"Added new INTEGER column to represent time in seconds, bypassing the 24-hour limit of the TIME datatype."
+46,silver.stop_clean,Feature Engineering: Time Conversion to Seconds,1056103,1056103,Pass,2025-10-26 00:00:00,Populated stopping_time_sec by converting the VARCHAR stopping_time (HH:MI:SS) into total seconds.
+47,silver.stop_clean,Negative Value Check (Numeric Columns),1056103,1056103,Pass,2025-10-26 00:00:00,"Checked trip_id, stop_id, trip_stop_sequence_id, and stopping_time_sec for negative values. No issues found."
+48,silver.stop_clean,Final Row Count Confirmation,1056103,1056103,Pass,2025-10-26 00:00:00,Final row count confirmed after all cleaning and transformation steps.
+49,silver.stop_description_clean,Initial Table Audit and Row Count,9326,9326,Pass,2025-10-26 00:00:00,"Initial row count confirmed. Confirmed starting row count of 9,326 before any modifications."
+50,silver.stop_description_clean,Structural Changes: Column Drops,9326,9326,Pass,2025-10-26 00:00:00,"Schema altered. Dropped 8 irrelevant columns, including stop_desc, zone_id, and stop_code."
+51,silver.stop_description_clean,Validation: Column Removal Check,9326,9326,Pass,2025-10-26 00:00:00,Column removals visually validated. Verified the remaining columns in the table after the structural modification.
+52,silver.stop_description_clean,Post-Alter Row Count Confirmation,9326,9326,Pass,2025-10-26 00:00:00,"Row count confirmed. Confirmed row count remains 9,326 after structural changes."
+53,silver.stop_description_clean,Datatype Validation,9326,9326,Pass,2025-10-26 00:00:00,Datatypes validated. Datatypes for all remaining columns were validated against the target schema.
+54,silver.stop_description_clean,NULL Value Check,9326,9326,Pass,2025-10-26 00:00:00,"No NULL values found. Verified that key columns (stop_id, stop_name, stop_lat, stop_lon) have no NULL values."
+55,silver.stop_description_clean,Key Analysis: stop_id Uniqueness,9326,9326,Pass,2025-10-26 00:00:00,Stop_id initially found unique.Check indicated stop_id was initially unique (contradicted by Step 10).
+56,silver.stop_description_clean,Final Schema Check,9326,9326,Pass,2025-10-26 00:00:00,Schema matches ERD. Final check confirmed all necessary columns are present and match the dimensional model.
+57,silver.stop_description_clean,Pre-Filter Row Count Check,9326,9326,Pass,2025-10-26 00:00:00,"Row count confirmed before filtering. Confirmed row count is still 9,326 before the bus-specific filtering step."
+58,silver.stop_description_clean,Key Analysis: stop_id Duplicates Recheck,9326,9326,Pass,2025-10-26 00:00:00,Stop_id is not duplicated. Can be a primary key.
+59,silver.stop_description_clean,Pre-Filter Removal Count Check,9326,9326,Pass,2025-10-26 00:00:00,Number of stops to be removed calculated. Calculated the number of stop_ids NOT related to bus data prior to execution of DELETE.
+60,silver.stop_description_clean,Data Filtering: Retain Bus Stops Only,9326,8538,Pass,2025-10-26 00:00:00,Removed non-bus stop descriptions.
+61,silver.stop_description_clean,Validation: Non-Bus Stops Check,8538,8538,Pass,2025-10-26 00:00:00,"Zero non-bus stops found. Confirmed zero remaining stop_ids are outside the filtered silver.stop_clean table, validating the DELETE operation."
+62,stop_description_clean,"Domain/Range Check (stop_id, lat, lon)",8538,8538,Pass,2025-10-26 00:00:00,"Checked stop_id for negative values, and stop_lat/stop_lon for valid geographic ranges (-90/90 and -180/180). No issues found."
+63,silver.stop_description_clean,Final Row Count Confirmation,8538,8538,Pass,2025-10-26 00:00:00,Final row count is 8060
+64,silver.transit_clean,Initial Row Count,207,207,Pass,2025-10-26 00:00:00,Initial row count after aggregation/initial load.
+65,silver.transit_clean,Column Drop (Initial),207,207,Pass,2025-10-26 00:00:00,"Dropped '"Route_Long_Name'" and '"Vehicles Overnigth'"."
+66,silver.transit_clean,Column Rename,207,207,Pass,2025-10-26 00:00:00,Renamed several columns to snake_case for consistency.
+67,silver.transit_clean,Negative Value Check (Numeric Columns),207,207,Pass,2025-10-26 00:00:00,Validation passed: No negative values found in numeric performance columns.
+68,silver.transit_clean,Route Name Duplicates Check,207,207,Pass,2025-10-26 00:00:00,"No duplicates founded in route_name column, suitable for join key."
+69,silver.transit_clean,Data Check: Initial Missing Value Tally ,207,207,Fail,2025-10-26 00:00:00,"Missing vehicle_am_peak values detected, requiring imputation. Initial data quality check identified NULL values in vehicle_am_peak. The total row count is 207."
+70,silver.transit_clean,Data Check: Missing Value Tally (Pre-Imputation),207,207,Pass,2025-10-26 00:00:00,"Missing values detected in vehicle_am_peak column.Initial count found multiple NULL values in vehicle_am_peak, corresponding to 300-series '"Blue Night Network'" routes."
+71,silver.transit_clean,Data Transformation: Impute vehicle_am_peak,207,207,Pass,2025-10-26 00:00:00,"Vehicle_am_peak NULLs set to 0. Executed UPDATE to replace NULLs in vehicle_am_peak with 0, as these routes do not operate during morning peak hours (pre-6:00 AM)."
+72,silver.transit_clean,Data Check: Missing Value Tally,207,207,Pass,2025-10-26 00:00:00,Final check shows 0 missing values in all monitored columns
+73,silver.transit_clean,Data Filtering: Join to silver.route_clean,207,189,Pass,2025-10-26 00:00:00,Rows deleted based on non-matching route_name. Removed rows from silver.transit_clean where route_name did not match any entry in silver.route_clean.
+74,silver.transit_clean,Post-Deletion Row Count Check,189,189,Pass,2025-10-26 00:00:00,Row count reduced from.
+75,silver.transit_clean,Validation: Unmatched Routes Check,189,189,Pass,2025-10-26 00:00:00,0 unmatched routes found.
+76,silver.transit_clean,Schema Change: Add route_id column,189,189,Pass,2025-10-26 00:00:00,Added route_id column to silver.transit_clean.
+77,silver.transit_clean,Data Population: Populate route_id,189,189,Pass,2025-10-26 00:00:00,Populated route_id by joining with silver.route_clean on route_name. Row count remains 189.
+78,silver.transit_clean,Validation: route_id Match Check,189,189,Pass,2025-10-26 00:00:00,Verified that 189 unique routes in silver.transit_clean successfully matched to a route_id from silver.route_clean.
+79,silver.transit_trips,Table Creation: Join Route to Trip (Intermediate),189,32261,Pass,2025-10-26 00:00:00,"Created initial silver.transit_trips table by joining silver.transit_clean with silver.trip_clean, resulting in 108,868 rows (routes x trips)."
+80,silver.transit_trips,Validation: Route Duplication Check (Trips),32261,32261,Pass,2025-10-26 00:00:00,"Verified the table contains 189 distinct route_id values, confirming all original routes found matching trips."
+81,silver.transit_trips,Table Recreation: Join Route-Trip-Stop (Final),32261,1051045,Pass,2025-10-26 00:00:00,"Recreated silver.transit_trips by joining silver.transit_clean, silver.trip_clean, and silver.stop_clean to include the trip_stop_sequence_id, resulting in 3,677,780 rows."
+82,silver.transit_trips,Validation: Row Count Consistency,1051045,1051045,Pass,2025-10-26 00:00:00,"Confirmed the final row count is consistent with the count of bus stops after filtering (3,677,780)."
+83,silver.transit_trips,Completeness Check (Critical Fields),1051045,1051045,Pass,2025-10-26 00:00:00,"Checked route_name, riders_per_day, hours_per_day, kilometres_per_day, and route_id for NULL values. No issues found."
+84,silver.transit_trips,Negative Value Check (Measurements/Counts),1051045,1051045,Pass,2025-10-26 00:00:00,"Checked riders, hours, kilometers, and vehicle peaks for negative values. No issues found."
+85,silver.transit_trips,Validation: Final Unique Route Check,1051045,1051045,Pass,2025-10-26 00:00:00,Verified the final table contains 189 distinct route_id values.
+86,silver.transit_trips,Schema Change: Final Table Rename,1051045,1051045,Pass,2025-10-26 00:00:00,Renamed silver.transit_trips to silver.transit_final_clean as the last step of the silver layer processing.
+88,silver.transit_final_clean,Completeness Check (Critical Fields),1051045,1051045,Pass,2025-10-26 00:00:00,"Checked riders_per_day, hours_per_day, kilometres_per_day, and route_id for NULL values. No issues found."
+89,silver.transit_final_clean,Negative Value Check (All Numerics),1051045,1051045,Pass,2025-10-26 00:00:00,"Checked all ID, count, measurement, and vehicle peak columns for negative values. No issues found."
+90,silver.transit_final_clean,Column Rename (Final),1051045,1051045,Pass,2025-10-26 00:00:00,Renamed customer_per_day to riders_per_day for clarity and consistency.
+91,silver.transit_final_clean,Final Table Check,1051045,1051045,Pass,2025-10-26 00:00:00,Final schema check confirming all necessary columns are present and match the dimensional model.

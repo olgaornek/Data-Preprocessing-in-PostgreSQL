@@ -1,0 +1,50 @@
+validation_id,test_name,description,validation_date,dataset,outcome
+1,Schema Validation,Ensure all expected columns and datatypes match data dictionary.,2025-10-26,silver.transit_trips,PASS
+2,Schema Validation,Ensure all expected columns and datatypes match data dictionary.,2025-10-26,silver.stop_description_clean,PASS
+3,Schema Validation,Ensure all expected columns and datatypes match data dictionary.,2025-10-26,silver.stop_clean,PASS
+4,Schema Validation,Ensure all expected columns and datatypes match data dictionary.,2025-10-26,silver.transit_clean,PASS
+5,Schema Validation,Ensure all expected columns and datatypes match data dictionary.,2025-10-26,silver.route_clean,PASS
+6,Schema Validation,Ensure all expected columns and datatypes match data dictionary.,2025-10-26,silver.transit_final_clean,PASS
+7,Schema Validation,Ensure all expected columns and datatypes match data dictionary.,2025-10-26,silver.trip_clean,PASS
+8,Uniqueness Check,"Confirm IDs (route_id, trip_id, stop_id) are unique and non-null.",2025-10-26,silver.transit_trips,PASS
+9,Uniqueness Check,"Confirm IDs (route_id, trip_id, stop_id) are unique and non-null.",2025-10-26,silver.stop_description_clean,PASS
+10,Uniqueness Check,"Confirm IDs (route_id, trip_id, stop_id) are unique and non-null.",2025-10-26,silver.stop_clean,FAIL
+11,Uniqueness Check,"Confirm IDs (route_id, trip_id, stop_id) are unique and non-null.",2025-10-26,silver.transit_clean,PASS
+12,Uniqueness Check,"Confirm IDs (route_id, trip_id, stop_id) are unique and non-null.",2025-10-26,silver.route_clean,PASS
+13,Uniqueness Check,"Confirm IDs (route_id, trip_id, stop_id) are unique and non-null.",2025-10-26,silver.transit_final_clean,PASS
+14,Uniqueness Check,"Confirm IDs (route_id, trip_id, stop_id) are unique and non-null.",2025-10-26,silver.trip_clean,PASS
+15,Referential Integrity,"Validate key relationships between routes, trips, and stops.",2025-10-26,silver.transit_trips,PASS
+16,Referential Integrity,"Validate key relationships between routes, trips, and stops.",2025-10-26,silver.stop_description_clean,PASS
+17,Referential Integrity,"Validate key relationships between routes, trips, and stops.",2025-10-26,silver.stop_clean,PASS
+18,Referential Integrity,"Validate key relationships between routes, trips, and stops.",2025-10-26,silver.transit_clean,PASS
+19,Referential Integrity,"Validate key relationships between routes, trips, and stops.",2025-10-26,silver.route_clean,PASS
+20,Referential Integrity,"Validate key relationships between routes, trips, and stops.",2025-10-26,silver.transit_final_clean,PASS
+21,Referential Integrity,"Validate key relationships between routes, trips, and stops.",2025-10-26,silver.trip_clean,PASS
+22,Completeness,Ensure key columns are populated (Null Value Check).,2025-10-26,silver.transit_trips,PASS
+23,Completeness,Ensure key columns are populated (Null Value Check).,2025-10-26,silver.stop_description_clean,PASS
+24,Completeness,Ensure key columns are populated (Null Value Check).,2025-10-26,silver.stop_clean,PASS
+25,Completeness,Ensure key columns are populated (Null Value Check).,2025-10-26,silver.transit_clean,FAIL
+26,Completeness,Ensure key columns are populated (Null Value Check).,2025-10-26,silver.route_clean,PASS
+27,Completeness,Ensure key columns are populated (Null Value Check).,2025-10-26,silver.transit_final_clean,PASS
+28,Completeness,Ensure key columns are populated (Null Value Check).,2025-10-26,silver.trip_clean,PASS
+29,Domain/Range Check,Verify numerical and categorical fields fall within expected limits.,2025-10-26,silver.transit_trips,PASS
+30,Domain/Range Check,Verify numerical and categorical fields fall within expected limits.,2025-10-26,silver.stop_description_clean,PASS
+31,Domain/Range Check,Verify numerical and categorical fields fall within expected limits.,2025-10-26,silver.stop_clean,PASS
+32,Domain/Range Check,Verify numerical and categorical fields fall within expected limits.,2025-10-26,silver.transit_clean,PASS
+33,Domain/Range Check,Verify numerical and categorical fields fall within expected limits.,2025-10-26,silver.route_clean,PASS
+34,Domain/Range Check,Verify numerical and categorical fields fall within expected limits.,2025-10-26,silver.transit_final_clean,PASS
+35,Domain/Range Check,Verify numerical and categorical fields fall within expected limits.,2025-10-26,silver.trip_clean,PASS
+36,Time Format Validation,Confirm all time fields follow HH:MM:SS format and can be cast.,2025-10-26,silver.transit_trips,PASS
+37,Time Format Validation,Confirm all time fields follow HH:MM:SS format and can be cast.,2025-10-26,silver.stop_description_clean,PASS
+38,Time Format Validation,Confirm all time fields follow HH:MM:SS format and can be cast.,2025-10-26,silver.stop_clean,FAIL
+39,Time Format Validation,Confirm all time fields follow HH:MM:SS format and can be cast.,2025-10-26,silver.transit_clean,PASS
+40,Time Format Validation,Confirm all time fields follow HH:MM:SS format and can be cast.,2025-10-26,silver.route_clean,PASS
+41,Time Format Validation,Confirm all time fields follow HH:MM:SS format and can be cast.,2025-10-26,silver.transit_final_clean,PASS
+42,Time Format Validation,Confirm all time fields follow HH:MM:SS format and can be cast.,2025-10-26,silver.trip_clean,PASS
+43,Duplicate/Filtering Removal Check,Validate that identified duplicates/unwanted rows were correctly removed.,2025-10-26,silver.transit_trips,PASS
+44,Duplicate/Filtering Removal Check,Validate that identified duplicates/unwanted rows were correctly removed.,2025-10-26,silver.stop_description_clean,PASS
+45,Duplicate/Filtering Removal Check,Validate that identified duplicates/unwanted rows were correctly removed.,2025-10-26,silver.stop_clean,PASS
+46,Duplicate/Filtering Removal Check,Validate that identified duplicates/unwanted rows were correctly removed.,2025-10-26,silver.transit_clean,PASS
+47,Duplicate/Filtering Removal Check,Validate that identified duplicates/unwanted rows were correctly removed.,2025-10-26,silver.route_clean,PASS
+48,Duplicate/Filtering Removal Check,Validate that identified duplicates/unwanted rows were correctly removed.,2025-10-26,silver.transit_final_clean,PASS
+49,Duplicate/Filtering Removal Check,Validate that identified duplicates/unwanted rows were correctly removed.,2025-10-26,silver.trip_clean,PASS
